@@ -72,7 +72,7 @@ PROPS = [
     "recent_conversion_date", "recent_conversion_event_name",
     "company", "ipo_club_member_acces", "advisor_verified",
     "num_associated_deals", "lifecyclestage", "hs_lead_status",
-    "hs_sales_email_last_replied",
+    "hs_sales_email_last_replied", "ghost_join_started_at",
 ]
 
 # ── helpers ────────────────────────────────────────────────────────────────────
@@ -104,6 +104,8 @@ def _is_protected(p: dict) -> str | None:
         return f"lifecyclestage={stage}"
     if (p.get("ipo_club_member_acces") or "").lower() == "active":
         return "member_active"
+    if p.get("ghost_join_started_at"):          # joined, or tried to, on members.ipo.club
+        return "members_site"
     if (p.get("advisor_verified") or "").lower() == "true":
         return "advisor_verified"
     try:

@@ -52,3 +52,5 @@ Scan is scheduled: launchd `com.ipoclub.contact-pruner` runs `--scan` on Feb/May
     ssh -t backup-mac 'cd ~/contact-pruner && /opt/homebrew/bin/python3.14 prune.py --execute <run-id>'
 
 The primary Mac's plist is renamed `.retired-2026-09-15-moved-to-node` and its `.env` renamed `.env.disabled-moved-to-node`, so a scan can never run from both Macs. Deploy code changes with a git bundle (`git bundle create /tmp/cp.bundle main && scp /tmp/cp.bundle backup-mac:/tmp/ && ssh backup-mac 'cd ~/contact-pruner && git pull --ff-only /tmp/cp.bundle main'`).
+
+Anyone who sent the join form on members.ipo.club (`ghost_join_started_at`) is protected, confirmed or not (2026-12-30).
